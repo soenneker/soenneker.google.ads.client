@@ -21,7 +21,8 @@ public sealed class GoogleAdsClientUtil : IGoogleAdsClientUtil
     {
         _logger = logger;
         _configuration = configuration;
-        _client = new AsyncSingleton<GoogleAdsClient>(CreateClient);
+        _client = new AsyncSingleton<GoogleAdsClient>(this,
+            static (state, token) => new ValueTask<GoogleAdsClient>(((GoogleAdsClientUtil)state).CreateClient(token)));
     }
 
     private GoogleAdsClient CreateClient(CancellationToken _)
